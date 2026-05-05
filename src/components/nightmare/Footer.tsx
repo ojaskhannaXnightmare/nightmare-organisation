@@ -28,9 +28,12 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050508] border-t border-[#1a1a25] py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
+    <footer className="bg-[#050508] border-t border-[#1a1a25] py-16 relative overflow-hidden">
+      {/* Decorative blur */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[100px] bg-[#ff003c]/5 rounded-full blur-[80px]" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
@@ -48,7 +51,7 @@ export default function Footer() {
           {/* Services */}
           <div>
             <h4 className="font-semibold text-white mb-4">Services</h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerLinks.services.map((link, index) => (
                 <li key={index}>
                   <button
@@ -65,7 +68,7 @@ export default function Footer() {
           {/* Company */}
           <div>
             <h4 className="font-semibold text-white mb-4">Company</h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
                   <button
@@ -82,7 +85,7 @@ export default function Footer() {
           {/* Legal */}
           <div>
             <h4 className="font-semibold text-white mb-4">Legal</h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
                   <button
@@ -97,13 +100,16 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Divider */}
+        <div className="glow-divider mb-8" />
+
         {/* Bottom */}
-        <div className="border-t border-[#1a1a25] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-gray-500 text-sm">
             © {new Date().getFullYear()} Nightmare Organisation. All rights reserved.
           </p>
-          <p className="text-gray-600 text-xs">
-            Made with 💀 for ambitious businesses
+          <p className="text-gray-600 text-xs flex items-center gap-2">
+            Made with <span className="text-[#ff003c]">💀</span> for ambitious businesses
           </p>
         </div>
       </div>

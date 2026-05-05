@@ -12,11 +12,29 @@ import ContactSection from "./ContactSection";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 import LenisProvider from "./LenisProvider";
+import CustomCursor from "./CustomCursor";
+import ScrollProgress from "./ScrollProgress";
+import ParticleField from "./ParticleField";
 
 export default function NightmareWebsite() {
   return (
     <LenisProvider>
       <div className="min-h-screen bg-[#0a0a0f] text-white overflow-x-hidden">
+        {/* Custom Cursor - Desktop only */}
+        <div className="hidden md:block">
+          <CustomCursor />
+        </div>
+        
+        {/* Scroll Progress */}
+        <ScrollProgress />
+        
+        {/* Particle Background */}
+        <ParticleField />
+        
+        {/* Cinematic Grain Overlay */}
+        <div className="grain-overlay" />
+        
+        {/* Main Content */}
         <Navbar />
         <main>
           <HeroSection />

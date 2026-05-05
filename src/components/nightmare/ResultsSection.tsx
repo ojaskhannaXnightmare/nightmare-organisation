@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TrendingUp, Users, Target, Zap } from "lucide-react";
+import TextReveal from "./TextReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,7 +80,7 @@ function AnimatedCounter({ value, suffix, color }: { value: number; suffix: stri
   }, [value]);
 
   return (
-    <div ref={ref} className="text-5xl sm:text-6xl font-bold" style={{ color }}>
+    <div ref={ref} className="text-5xl sm:text-6xl md:text-7xl font-bold transition-all duration-300" style={{ color }}>
       +{count}{suffix}
     </div>
   );
@@ -92,15 +93,41 @@ export default function ResultsSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".stat-card",
-        { opacity: 0, scale: 0.9 },
+        { 
+          opacity: 0, 
+          scale: 0.8,
+          y: 50,
+          filter: "blur(10px)"
+        },
         {
           opacity: 1,
           scale: 1,
-          duration: 0.6,
-          stagger: 0.1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: ".stats-grid",
-            start: "top 80%",
+            start: "top 75%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Icon bounce animation
+      gsap.fromTo(
+        ".stat-icon",
+        { scale: 0, rotation: -180 },
+        {
+          scale: 1,
+          rotation: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "back.out(1.7)",
+          scrollTrigger: {
+            trigger: ".stats-grid",
+            start: "top 70%",
             toggleActions: "play none none reverse",
           },
         }
@@ -114,51 +141,63 @@ export default function ResultsSection() {
     <section
       id="results"
       ref={sectionRef}
-      className="py-24 relative overflow-hidden"
+      className="py-32 relative overflow-hidden"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0f] via-[#0d0d14] to-[#0a0a0f]" />
       
       {/* Decorative Elements */}
-      <div className="absolute top-1/2 left-0 w-64 h-64 bg-[#ff003c] rounded-full opacity-5 blur-3xl" />
-      <div className="absolute top-1/2 right-0 w-64 h-64 bg-[#6a00ff] rounded-full opacity-5 blur-3xl" />
+      <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-[#ff003c]/5 rounded-full blur-[120px]" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#6a00ff]/5 rounded-full blur-[120px]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-white">Real </span>
-            <span className="text-[#ff003c] glow-text">Results</span>
-            <span className="text-white">, Real Fast</span>
-          </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            We don&apos;t make promises. We deliver measurable results that grow your business.
-          </p>
+        <div className="text-center mb-20">
+          <TextReveal
+            text="Real Results, Real Fast"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6"
+            animation="fadeUp"
+          />
+          <TextReveal
+            text="We don't make promises. We deliver measurable results that grow your business."
+            className="text-gray-400 text-lg max-w-2xl mx-auto"
+            animation="blur"
+            delay={0.2}
+          />
         </div>
 
         {/* Stats Grid */}
-        <div className="stats-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="stats-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="stat-card glow-card p-8 text-center bg-[#12121a] border-[#1a1a25] rounded-xl"
+              className="stat-card glow-card p-8 text-center bg-[#12121a] border-[#1a1a25] rounded-2xl relative overflow-hidden group"
             >
+              {/* Hover gradient */}
+              <div 
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{
+                  background: `radial-gradient(circle at 50% 0%, ${stat.color}10, transparent 70%)`,
+                }}
+              />
+
               {/* Icon */}
               <div
-                className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4"
+                className="stat-icon w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 transition-transform duration-500 group-hover:scale-110"
                 style={{ 
-                  background: `linear-gradient(135deg, ${stat.color}20, ${stat.color}10)`,
+                  background: `linear-gradient(135deg, ${stat.color}20, ${stat.color}05)`,
                   border: `1px solid ${stat.color}30`,
+                  boxShadow: `0 0 30px ${stat.color}15`,
                 }}
               >
-                <stat.icon className="w-7 h-7" style={{ color: stat.color }} />
+                <stat.icon className="w-8 h-8" style={{ color: stat.color }} />
               </div>
 
               {/* Animated Counter */}
               <AnimatedCounter value={stat.value} suffix={stat.suffix} color={stat.color} />
 
               {/* Label */}
-              <div className="text-lg font-semibold text-white mt-2">{stat.label}</div>
+              <div className="text-lg font-semibold text-white mt-3">{stat.label}</div>
               
               {/* Description */}
               <div className="text-sm text-gray-500 mt-1">{stat.description}</div>
@@ -167,7 +206,7 @@ export default function ResultsSection() {
         </div>
 
         {/* Trust Message */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-20">
           <p className="text-gray-400">
             Trusted by <span className="text-white font-semibold">50+ businesses</span> across India
           </p>
