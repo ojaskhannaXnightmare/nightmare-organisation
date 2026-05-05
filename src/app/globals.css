@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Nightmare Custom Colors */
+  --color-nightmare-bg: #0a0a0f;
+  --color-nightmare-red: #ff003c;
+  --color-nightmare-purple: #6a00ff;
+  --color-nightmare-dark: #050508;
+  --color-nightmare-card: #12121a;
+  --color-nightmare-border: #1a1a25;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #0a0a0f;
+  --foreground: #ffffff;
+  --card: #12121a;
+  --card-foreground: #ffffff;
+  --popover: #12121a;
+  --popover-foreground: #ffffff;
+  --primary: #ff003c;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a25;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a25;
+  --muted-foreground: #a0a0b0;
+  --accent: #6a00ff;
+  --accent-foreground: #ffffff;
+  --destructive: #ff003c;
+  --border: #1a1a25;
+  --input: #1a1a25;
+  --ring: #ff003c;
+  --chart-1: #ff003c;
+  --chart-2: #6a00ff;
+  --chart-3: #ff003c;
+  --chart-4: #6a00ff;
+  --chart-5: #ff003c;
+  --sidebar: #12121a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff003c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #6a00ff;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1a1a25;
+  --sidebar-ring: #ff003c;
+}
+
+.dark {
+  --background: #0a0a0f;
+  --foreground: #ffffff;
+  --card: #12121a;
+  --card-foreground: #ffffff;
+  --popover: #12121a;
+  --popover-foreground: #ffffff;
+  --primary: #ff003c;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a25;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a25;
+  --muted-foreground: #a0a0b0;
+  --accent: #6a00ff;
+  --accent-foreground: #ffffff;
+  --destructive: #ff003c;
+  --border: #1a1a25;
+  --input: #1a1a25;
+  --ring: #ff003c;
+  --chart-1: #ff003c;
+  --chart-2: #6a00ff;
+  --chart-3: #ff003c;
+  --chart-4: #6a00ff;
+  --chart-5: #ff003c;
+  --sidebar: #12121a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff003c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #6a00ff;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1a1a25;
+  --sidebar-ring: #ff003c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: #0a0a0f;
+  }
+}
+
+/* Nightmare Custom Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0f;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Glowing Text Effect */
+.glow-text {
+  text-shadow: 0 0 10px rgba(255, 0, 60, 0.5),
+               0 0 20px rgba(255, 0, 60, 0.3),
+               0 0 30px rgba(255, 0, 60, 0.2);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px rgba(106, 0, 255, 0.5),
+               0 0 20px rgba(106, 0, 255, 0.3),
+               0 0 30px rgba(106, 0, 255, 0.2);
+}
+
+/* Glowing Button */
+.glow-button {
+  box-shadow: 0 0 20px rgba(255, 0, 60, 0.4),
+              0 0 40px rgba(255, 0, 60, 0.2),
+              inset 0 0 20px rgba(255, 0, 60, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(255, 0, 60, 0.6),
+              0 0 60px rgba(255, 0, 60, 0.4),
+              inset 0 0 30px rgba(255, 0, 60, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Glowing Card */
+.glow-card {
+  background: linear-gradient(135deg, #12121a 0%, #0a0a0f 100%);
+  border: 1px solid #1a1a25;
+  transition: all 0.3s ease;
+}
+
+.glow-card:hover {
+  border-color: rgba(255, 0, 60, 0.3);
+  box-shadow: 0 0 30px rgba(255, 0, 60, 0.1),
+              0 10px 40px rgba(0, 0, 0, 0.3);
+  transform: translateY(-5px);
+}
+
+/* Gradient Background */
+.gradient-bg {
+  background: radial-gradient(ellipse at top, rgba(106, 0, 255, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom, rgba(255, 0, 60, 0.1) 0%, transparent 50%),
+              #0a0a0f;
+}
+
+/* Particle Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+  50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+}
+
+.particle {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 60, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(255, 0, 60, 0.6); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Counter Animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch:hover {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* Smooth Scroll with Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff003c;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1a4d;
+}
+
+/* WhatsApp Button Floating */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Gradient Border */
+.gradient-border {
+  position: relative;
+  background: #12121a;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(135deg, #ff003c, #6a00ff);
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Section Fade In */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Most Popular Badge */
+.most-popular {
+  position: relative;
+  border: 2px solid #ff003c;
+}
+
+.most-popular::before {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff003c, #ff1a4d);
+  color: white;
+  padding: 2px 12px;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* Hero Background Pattern */
+.hero-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(106, 0, 255, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 80% 20%, rgba(255, 0, 60, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 40% 80%, rgba(106, 0, 255, 0.05) 0%, transparent 25%);
+}
+
+/* Trust Badge */
+.trust-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Step Number */
+.step-number {
+  background: linear-gradient(135deg, #ff003c, #6a00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Urgency Badge */
+.urgency-badge {
+  background: linear-gradient(135deg, #ff003c, #ff1a4d);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
